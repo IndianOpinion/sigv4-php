@@ -28,11 +28,40 @@ points), SSO, `credential_process`, or the shared `~/.aws/config` and
 
 ## Install
 
-With Composer:
+With Composer: the package is not on Packagist yet (the listing is
+pending), so tell Composer where it lives first, then require it:
 
 ```sh
+composer config repositories.sigv4-php '{"type": "vcs", "url": "https://github.com/IndianOpinion/sigv4-php", "no-api": true}'
 composer require indianopinion/sigv4-php
 ```
+
+That leaves this in your `composer.json`:
+
+```json
+{
+    "repositories": [
+        {
+            "name": "sigv4-php",
+            "type": "vcs",
+            "url": "https://github.com/IndianOpinion/sigv4-php",
+            "no-api": true
+        }
+    ],
+    "require": {
+        "indianopinion/sigv4-php": "^0.1.0"
+    }
+}
+```
+
+`"no-api": true` makes Composer read the repository with git instead of
+the GitHub API. Without it, an anonymous install fails once the API's
+limit of 60 requests an hour is used up, which happens quickly on shared
+machines and CI runners. With it, no GitHub token is needed. sigv4-php has
+no runtime Composer dependencies, so this is the only entry you need. When
+the Packagist listing is live, the plain
+`composer require indianopinion/sigv4-php` will work and the
+`repositories` entry can go.
 
 Without Composer (a WordPress plugin, a cron script, a host with no
 Composer): copy the repository, or just `bootstrap.php` and `src/`, and
