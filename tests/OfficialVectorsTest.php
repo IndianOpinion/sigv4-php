@@ -29,9 +29,9 @@ final class OfficialVectorsTest extends TestCase
     private const DIR = __DIR__ . '/fixtures/aws-sig-v4';
 
     /**
-     * @return iterable<string, array{0: string}>
+     * @return \Generator<string, array{0: string}>
      */
-    public static function cases(): iterable
+    public static function cases(): \Generator
     {
         $dirs = glob(self::DIR . '/*', GLOB_ONLYDIR);
         self::assertNotFalse($dirs);

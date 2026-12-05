@@ -50,7 +50,10 @@ final class SecretLeakTest extends TestCase
     {
         // Stack traces with full arguments, as PHP prints them without a
         // php.ini: a secret passed as a string argument would show here.
-        $ignoreArgs = ini_set('zend.exception_ignore_args', '0');
+        // PHP 8.1 ignores #[\SensitiveParameter], and the README and
+        // ARCHITECTURE.md (F15) document zend.exception_ignore_args=On as the
+        // setting there, so 8.1 is checked with that setting instead.
+        $ignoreArgs = ini_set('zend.exception_ignore_args', PHP_VERSION_ID < 80200 ? '1' : '0');
         $maxLen = ini_set('zend.exception_string_param_max_len', '1000000');
         try {
             $result = $call();
